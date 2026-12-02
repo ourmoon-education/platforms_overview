@@ -1,0 +1,60 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="Our Moon platform overview, including the VAV compliance guide and platform map.">
+  <title>Our Moon | Platform Overview</title>
+  <style>
+    :root { color-scheme: light; --green: #00463c; --lime: #e6f4a8; --ink: #17332d; --muted: #526660; --line: #dce6e1; --paper: #f5f8f6; }
+    * { box-sizing: border-box; }
+    body { margin: 0; color: var(--ink); background: var(--paper); font: 16px/1.6 system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif; }
+    header { background: var(--green); color: white; padding: 3.5rem 1.25rem; }
+    .wrap { width: min(100% - 2rem, 960px); margin-inline: auto; }
+    h1, h2 { line-height: 1.15; }
+    h1 { margin: 0; font-size: clamp(2.2rem, 6vw, 3.6rem); }
+    header p { max-width: 62ch; color: var(--lime); font-size: 1.1rem; margin-bottom: 0; }
+    main { padding-block: 2rem 4rem; }
+    .cards { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 300px), 1fr)); gap: 1.25rem; }
+    .card { background: white; border: 1px solid var(--line); border-radius: 14px; padding: 1.4rem; box-shadow: 0 4px 18px #17332d0a; }
+    .card h2 { margin: 0 0 .5rem; font-size: 1.35rem; }
+    .card p { color: var(--muted); }
+    .button { display: inline-block; border-radius: 8px; padding: .65rem 1rem; background: var(--green); color: white; text-decoration: none; font-weight: 650; }
+    .button:hover, .button:focus-visible { background: #006253; text-decoration: underline; }
+    .map { margin-top: 1.5rem; padding: 1rem; background: white; border: 1px solid var(--line); border-radius: 14px; }
+    .map img { display: block; width: 100%; height: auto; border-radius: 8px; }
+    .map p { margin: .75rem 0 0; color: var(--muted); }
+    footer { border-top: 1px solid var(--line); padding: 1.25rem; color: var(--muted); font-size: .9rem; }
+  </style>
+</head>
+<body>
+  <header>
+    <div class="wrap">
+      <h1>Our Moon platform overview</h1>
+      <p>Quick access to the platform map and the VAV volunteer compliance guide.</p>
+    </div>
+  </header>
+  <main class="wrap">
+    <section class="cards" aria-label="Platform resources">
+      <article class="card">
+        <h2>VAV Compliance Guide</h2>
+        <p>See who handles each stage of volunteer registration, the roles involved, and what volunteers need to do.</p>
+        <a class="button" href="VAV%20Compliance%20Guide.html">Open the guide</a>
+      </article>
+      <article class="card">
+        <h2>Our Moon Platform Map</h2>
+        <p>View or download the platform map.</p>
+        <a class="button" href="Our%20Moon%20Platform%20Map.png" target="_blank" rel="noopener">Open the map</a>
+      </article>
+    </section>
+    <section class="map" aria-labelledby="map-title">
+      <h2 id="map-title">Platform map</h2>
+      <a href="Our%20Moon%20Platform%20Map.png" target="_blank" rel="noopener" aria-label="Open the full-size Our Moon Platform Map">
+        <img src="Our%20Moon%20Platform%20Map.png" alt="Our Moon Platform Map" loading="lazy">
+      </a>
+      <p>Select the map to open the full-size image.</p>
+    </section>
+  </main>
+  <footer><div class="wrap">Our Moon Education</div></footer>
+</body>
+</html>
