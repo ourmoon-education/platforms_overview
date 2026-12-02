@@ -1,0 +1,141 @@
+<!doctype html><html><head><meta charset=utf8><meta name=viewport content="width=device-width,initial-scale=1,viewport-fit=cover"><style>:root{color-scheme:light;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}html{scroll-padding-top:env(safe-area-inset-top,0px)}body{margin:0;padding:0;font:14px -apple-system,BlinkMacSystemFont,sans-serif;background:#fff;color:#000}img{max-width:100%}[hidden]:not([hidden=until-found i]){display:none!important}</style></head><body>
+<title>VAV Compliance Guide</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Inter+Tight:wght@500;700&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+/* VOICE work: a guide colleagues keep open
+   IDEA a transit line: each registration rides one route, stage by stage
+   PICTURE the route map with five stations, who drives each leg, what they check
+   COLOUR deep green field, white, lime-white, coral for the one blocked point
+   TYPE Inter Tight 700 + Inter
+   LAYOUT green band: title + route across full width; phone: route turns vertical. Below: roles, volunteer, coming changes */
+:root{color-scheme:light dark;--bg:light-dark(#ffffff,#0d1714);--ink:light-dark(#0f1f1b,#e8efe9);--mut:light-dark(#4b5c57,#a7b8b1);--line:light-dark(#d9e2de,#24332e);--field:#00463c;--fieldink:#ffffff;--lime:#e6f5c8;--coral:#ff6f59;--soft:light-dark(#f1f6f3,#14221e)}
+:root[data-theme=light]{color-scheme:light}
+:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 Inter,system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3{font-family:"Inter Tight",Inter,sans-serif;letter-spacing:-.02em;line-height:1.1;margin:0}
+h1{font-size:clamp(32px,5vw,48px);font-weight:700}
+h2{font-size:26px;font-weight:700;margin-bottom:14px}
+h3{font-size:18px;font-weight:600}
+p{margin:0 0 10px;max-width:68ch}
+.band{padding-block:clamp(28px,4vw,56px);padding-left:max(5vw,16px,env(safe-area-inset-left,0px));padding-right:max(5vw,16px,env(safe-area-inset-right,0px))}
+.wrap{max-width:1240px;margin:0 auto}
+.hero{background:var(--field);color:var(--fieldink)}
+.hero .lede{color:var(--lime);font-size:17px;margin-top:12px}
+.route{list-style:none;margin:34px 0 0;padding:0;display:grid;grid-template-columns:repeat(5,minmax(0,1fr));position:relative}
+.route::before{content:"";position:absolute;left:10%;right:10%;top:15px;height:6px;background:var(--lime);border-radius:3px}
+.st{position:relative;text-align:center;padding:0 8px}
+.dot{width:36px;height:36px;border-radius:50%;background:var(--field);border:6px solid var(--lime);margin:0 auto 12px;position:relative}
+.st.end .dot{background:var(--lime)}
+.st h3{color:#fff}
+.who{display:inline-block;margin:8px 0 6px;background:var(--lime);color:var(--field);font-weight:600;font-size:14px;border-radius:999px;padding:3px 12px;white-space:nowrap}
+.st p{color:var(--lime);font-size:14px;margin:0 auto;max-width:22ch}
+.act{display:block;font-size:13px;color:#fff;opacity:.85;margin-top:8px}
+.key{margin-top:30px;display:flex;flex-wrap:wrap;gap:10px 22px;color:var(--lime);font-size:14px}
+.key b{color:#fff}
+.grid2{display:grid;grid-template-columns:minmax(0,1.3fr) minmax(0,1fr);gap:clamp(24px,4vw,56px)}
+table{width:100%;border-collapse:collapse;font-size:15px}
+th{text-align:left;font-weight:600;color:var(--mut);font-size:13px;padding:8px 10px;border-bottom:2px solid var(--ink)}
+td{padding:12px 10px;border-bottom:1px solid var(--line);vertical-align:top}
+td:first-child{font-weight:600;white-space:nowrap}
+.yes{color:var(--field);font-weight:600}
+:root[data-theme=dark] .yes{color:var(--lime)}
+@media(prefers-color-scheme:dark){:root:not([data-theme=light]) .yes{color:var(--lime)}}
+.panel{background:var(--soft);border:1px solid var(--line);border-radius:12px;padding:20px 22px}
+.panel ol{margin:8px 0 0;padding-left:20px}
+.panel li{margin-bottom:8px}
+.mock{border:1px solid var(--line);border-radius:12px;padding:18px 20px;background:var(--bg)}
+.bar{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:4px;margin:12px 0 10px}
+.bar span{height:8px;border-radius:4px;background:var(--line)}
+.bar span.on{background:var(--field)}
+:root[data-theme=dark] .bar span.on{background:var(--lime)}
+@media(prefers-color-scheme:dark){:root:not([data-theme=light]) .bar span.on{background:var(--lime)}}
+.labels{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:4px;font-size:12px;color:var(--mut)}
+.next{margin-top:14px;border-left:4px solid var(--coral);padding:8px 12px;background:var(--soft);font-size:15px}
+.next b{display:block}
+.btns{display:flex;gap:8px;margin-top:10px;flex-wrap:wrap}
+.btns span{font-size:14px;border:1px solid var(--line);border-radius:8px;padding:6px 12px}
+.btns span:first-child{background:var(--field);color:#fff;border-color:var(--field)}
+.note{font-size:13px;color:var(--mut);margin-top:10px}
+.mt{margin-top:28px}
+.scroll{overflow-x:auto}
+@media(max-width:720px){
+.route{grid-template-columns:1fr;gap:0}
+.route::before{left:15px;right:auto;top:18px;bottom:18px;width:6px;height:auto}
+.st{display:grid;grid-template-columns:36px 1fr;column-gap:16px;text-align:left;padding:0 0 22px}
+.dot{grid-row:span 4;margin:0}
+.st p{margin:0;max-width:none}
+.who{justify-self:start}
+.grid2{grid-template-columns:1fr}
+}
+</style>
+
+<section class="band hero">
+<div class="wrap">
+<h1>VAV compliance: who does what</h1>
+<p class="lede">Every volunteer registration follows the same five stages. Each arrow is one click on the registration in vav. Justin can do every one of them.</p>
+<ol class="route">
+<li class="st"><div class="dot"></div><h3>Draft</h3><span class="who">Compliance officer</span><p>Runs the session and fills in NRC, SIM, photo and acknowledgement.</p><span class="act">Submit (HR User) →</span></li>
+<li class="st"><div class="dot"></div><h3>In Progress</h3><span class="who">HR User</span><p>Checks the session details are complete and correct.</p><span class="act">Approve →</span></li>
+<li class="st"><div class="dot"></div><h3>Documents Pending</h3><span class="who">HR User</span><p>Checks NRC, SIM evidence and photo are present and valid.</p><span class="act">Approve →</span></li>
+<li class="st"><div class="dot"></div><h3>Survey Pending</h3><span class="who">HR Manager</span><p>Checks the volunteer finished the survey and confirmation.</p><span class="act">Approve →</span></li>
+<li class="st end"><div class="dot"></div><h3>Completed</h3><span class="who">Done</span><p>The volunteer is fully registered and their work hours count.</p></li>
+</ol>
+<div class="key"><span><b>Submit</b> also creates the volunteer's record in vav.</span><span><b>Reject</b> is possible at any middle stage, with a reason.</span></div>
+</div>
+</section>
+
+<section class="band">
+<div class="wrap grid2">
+<div>
+<h2>Who holds which role</h2>
+<div class="scroll"><table>
+<thead><tr><th>Person</th><th>Roles</th><th>Can move a registration through</th></tr></thead>
+<tbody>
+<tr><td>Justin Mushitu</td><td>HR User, HR Manager</td><td class="yes">Every stage, start to finish</td></tr>
+<tr><td>Felix Kalaba</td><td>HR User, HR Manager</td><td class="yes">Every stage, start to finish</td></tr>
+<tr><td>Chisha Mofya</td><td>HR User, HR Manager</td><td class="yes">Every stage, start to finish</td></tr>
+<tr><td>Malama Mushitu</td><td>Compliance officer on most registrations</td><td>Runs sessions and fills in the details</td></tr>
+</tbody>
+</table></div>
+<p class="note">Being named as a registration's compliance officer only records who ran the session. It doesn't decide who can approve. The roles do that.</p>
+</div>
+<div class="panel">
+<h3>The volunteer's part</h3>
+<ol>
+<li>Fill in the volunteer interest form.</li>
+<li>Come to a registration session with their NRC and phone.</li>
+<li>Complete the survey and the confirmation when asked.</li>
+<li>Log work hours once registered.</li>
+</ol>
+</div>
+</div>
+</section>
+
+<section class="band" style="padding-top:0">
+<div class="wrap grid2">
+<div>
+<h2>Coming to vav: a progress view on every registration</h2>
+<p>So nobody has to guess what happens next, each registration, the review page and the volunteer's own record will show:</p>
+<ul>
+<li>a five-step progress bar with the current stage marked;</li>
+<li>a "Next" line naming who acts and what's missing;</li>
+<li>a "Complete now" button that opens the exact field, and "Later" to be reminded the next day;</li>
+<li>a pipeline page with one column per stage, showing how long each registration has waited.</li>
+</ul>
+<p>Work hours will always save. A missing item shows as a reminder, never a block.</p>
+</div>
+<div class="mock" aria-label="Example of the progress view">
+<h3>Example volunteer</h3>
+<div class="bar"><span class="on"></span><span class="on"></span><span></span><span></span><span></span></div>
+<div class="labels"><span>Draft</span><span>In Progress</span><span>Documents</span><span>Survey</span><span>Done</span></div>
+<div class="next"><b>Next: an HR User must Approve</b>Missing: nothing. Session details ready for review.</div>
+<div class="btns"><span>Approve</span><span>Reject</span><span>Later</span></div>
+<p class="note">Example only. The live version is being built in vav.</p>
+</div>
+</div>
+</section>
+
+</body></html>
