@@ -9,7 +9,7 @@
    PICTURE the route map with five stations, who drives each leg, what they check
    COLOUR deep green field, white, lime-white, coral for the one blocked point
    TYPE Inter Tight 700 + Inter
-   LAYOUT green band: title + route across full width; phone: route turns vertical. Below: roles, volunteer, coming changes */
+   LAYOUT green band: title + route across full width; phone: route turns vertical. Below: roles, volunteer, how to find things, coming changes */
 :root{color-scheme:light dark;--bg:light-dark(#ffffff,#0d1714);--ink:light-dark(#0f1f1b,#e8efe9);--mut:light-dark(#4b5c57,#a7b8b1);--line:light-dark(#d9e2de,#24332e);--field:#00463c;--fieldink:#ffffff;--lime:#e6f5c8;--coral:#ff6f59;--soft:light-dark(#f1f6f3,#14221e)}
 :root[data-theme=light]{color-scheme:light}
 :root[data-theme=dark]{color-scheme:dark}
@@ -44,7 +44,7 @@ td:first-child{font-weight:600;white-space:nowrap}
 :root[data-theme=dark] .yes{color:var(--lime)}
 @media(prefers-color-scheme:dark){:root:not([data-theme=light]) .yes{color:var(--lime)}}
 .panel{background:var(--soft);border:1px solid var(--line);border-radius:12px;padding:20px 22px}
-.panel ol{margin:8px 0 0;padding-left:20px}
+.panel ol,.panel ul{margin:8px 0 0;padding-left:20px}
 .panel li{margin-bottom:8px}
 .mock{border:1px solid var(--line);border-radius:12px;padding:18px 20px;background:var(--bg)}
 .bar{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:4px;margin:12px 0 10px}
@@ -55,11 +55,12 @@ td:first-child{font-weight:600;white-space:nowrap}
 .labels{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:4px;font-size:12px;color:var(--mut)}
 .next{margin-top:14px;border-left:4px solid var(--coral);padding:8px 12px;background:var(--soft);font-size:15px}
 .next b{display:block}
-.btns{display:flex;gap:8px;margin-top:10px;flex-wrap:wrap}
-.btns span{font-size:14px;border:1px solid var(--line);border-radius:8px;padding:6px 12px}
-.btns span:first-child{background:var(--field);color:#fff;border-color:var(--field)}
+.items{list-style:none;margin:10px 0 0;padding:0;font-size:14px}
+.items li{display:flex;gap:8px;align-items:center;flex-wrap:wrap;padding:4px 0;border-bottom:1px solid var(--line)}
+.items li span:first-child{flex:1 1 9rem}
+.btn{font-size:13px;border:1px solid var(--line);border-radius:8px;padding:3px 10px}
+.btn.go{background:var(--field);color:#fff;border-color:var(--field)}
 .note{font-size:13px;color:var(--mut);margin-top:10px}
-.mt{margin-top:28px}
 .scroll{overflow-x:auto}
 @media(max-width:720px){
 .route{grid-template-columns:1fr;gap:0}
@@ -75,40 +76,44 @@ td:first-child{font-weight:600;white-space:nowrap}
 <section class="band hero">
 <div class="wrap">
 <h1>VAV compliance: who does what</h1>
-<p class="lede">Every volunteer registration follows the same five stages. Each arrow is one click on the registration in vav.</p>
+<p class="lede">Every volunteer registration follows the same five stages. Each arrow is one button on the registration in vav.</p>
 <ol class="route">
-<li class="st"><div class="dot"></div><h3>Draft</h3><span class="who">Compliance officer</span><p>Runs the session and fills in NRC, SIM, photo and acknowledgement.</p><span class="act">Submit (HR User) →</span></li>
+<li class="st"><div class="dot"></div><h3>Draft</h3><span class="who">Compliance officer</span><p>Runs the session and fills in the NRC, SIM, photo and acknowledgement.</p><span class="act">Submit (HR User) →</span></li>
 <li class="st"><div class="dot"></div><h3>In Progress</h3><span class="who">HR User</span><p>Checks the session details are complete and correct.</p><span class="act">Approve →</span></li>
-<li class="st"><div class="dot"></div><h3>Documents Pending</h3><span class="who">HR User</span><p>Checks NRC, SIM evidence and photo are present and valid.</p><span class="act">Approve →</span></li>
-<li class="st"><div class="dot"></div><h3>Survey Pending</h3><span class="who">HR Manager</span><p>Checks the volunteer finished the survey and confirmation.</p><span class="act">Approve →</span></li>
-<li class="st end"><div class="dot"></div><h3>Completed</h3><span class="who">Done</span><p>The volunteer is fully registered and their work hours count.</p></li>
+<li class="st"><div class="dot"></div><h3>Documents Pending</h3><span class="who">HR User</span><p>Checks the NRC, SIM evidence and photo are there and valid.</p><span class="act">Approve →</span></li>
+<li class="st"><div class="dot"></div><h3>Survey Pending</h3><span class="who">HR Manager</span><p>Checks the survey and the confirmation are done.</p><span class="act">Approve →</span></li>
+<li class="st end"><div class="dot"></div><h3>Completed</h3><span class="who">Done</span><p>The volunteer is fully registered.</p></li>
 </ol>
-<div class="key"><span><b>Submit</b> also creates the volunteer's record in vav.</span><span><b>Reject</b> is possible at any middle stage, with a reason.</span></div>
+<div class="key"><span><b>Completed</b> creates the volunteer's record in vav, if they don't have one yet.</span><span><b>Reject</b> is possible at In Progress, Documents Pending or Survey Pending, with a reason.</span></div>
 </div>
 </section>
 
 <section class="band">
 <div class="wrap grid2">
 <div>
-<h2>Who holds which role</h2>
+<h2>Who can move a registration</h2>
+<p>Two roles decide who can press each button. <b>HR User</b> can Submit and do the first two Approves. <b>HR Manager</b> does the last Approve, to Completed.</p>
 <div class="scroll"><table>
 <thead><tr><th>Person</th><th>Roles</th><th>Can move a registration through</th></tr></thead>
 <tbody>
 <tr><td>Justin Mushitu</td><td>HR User, HR Manager</td><td class="yes">Every stage, start to finish</td></tr>
 <tr><td>Felix Kalaba</td><td>HR User, HR Manager</td><td class="yes">Every stage, start to finish</td></tr>
 <tr><td>Chisha Mofya</td><td>HR User, HR Manager</td><td class="yes">Every stage, start to finish</td></tr>
-<tr><td>Malama Mushitu</td><td>Compliance officer on most registrations</td><td>Runs sessions and fills in the details</td></tr>
+<tr><td>Ntasuwila Nambao</td><td>HR User, HR Manager</td><td class="yes">Every stage, start to finish</td></tr>
+<tr><td>Malama Mushitu</td><td>HR User, HR Manager</td><td class="yes">Every stage, start to finish</td></tr>
+<tr><td>Thomas Lifuti, Helen Leale-Green</td><td>HR User, HR Manager</td><td class="yes">Every stage, start to finish</td></tr>
+<tr><td>Esther Chingona, Gift Kasweka, Sydney Mofya, Ireen Ngango</td><td>HR User</td><td>Submit and the first two Approves</td></tr>
 </tbody>
 </table></div>
-<p class="note">Being named as a registration's compliance officer only records who ran the session. It doesn't decide who can approve. The roles do that.</p>
+<p class="note">Each registration also names a <b>compliance officer</b>. That only records who ran the session; it doesn't decide who can approve or who gets told. The roles do that.</p>
 </div>
 <div class="panel">
 <h3>The volunteer's part</h3>
 <ol>
 <li>Fill in the volunteer interest form.</li>
 <li>Come to a registration session with their NRC and phone.</li>
-<li>Complete the survey and the confirmation when asked.</li>
-<li>Log work hours once registered.</li>
+<li>Answer the survey questions and sign the confirmation with the compliance officer. Most volunteers don't have a vav login, so the officer records these for them.</li>
+<li>Do the work. A supervisor (or the volunteer, if they have a login) logs their hours.</li>
 </ol>
 </div>
 </div>
@@ -117,25 +122,28 @@ td:first-child{font-weight:600;white-space:nowrap}
 <section class="band" style="padding-top:0">
 <div class="wrap grid2">
 <div>
-<h2>Coming to vav: a progress view on every registration</h2>
-<p>To provide clear guidance at every stage, the registration record, review page, and volunteer record will identify the required action and next responsible role.</p>
-<p>The platform roles are currently being reevaluated. This week, they will be consolidated into fewer, clearly defined roles to provide more precise and controlled platform access.</p>
-<p>The current HR User role is overly broad. It is being re-evaluated and replaced by more clearly defined roles. The new VAV Compliance Officer role will provide scoped permissions appropriate to compliance responsibilities, with access limited to the functions required for VAV compliance.</p>
+<h2>New in vav: a progress view on every registration</h2>
+<p>The registration, the review page and the volunteer's record all show the same thing:</p>
 <ul>
 <li>a five-step progress bar with the current stage marked;</li>
-<li>a "Next" line naming who acts and what's missing;</li>
-<li>a "Complete now" button that opens the exact field, and "Later" to be reminded the next day;</li>
-<li>a pipeline page with one column per stage, showing how long each registration has waited.</li>
+<li>a <b>Next</b> line naming who acts and what's still missing;</li>
+<li><b>Complete now</b>, which opens the exact field or form for each missing item, and <b>Later</b>, which hides it until tomorrow;</li>
+<li>a <b>Compliance Pipeline</b> page (VAV Compliance workspace, first tile) with one column per stage and how many days each registration has waited.</li>
 </ul>
-<p>Work hours will always save. A missing item shows as a reminder, never a block.</p>
+<p><b>Work hours always save.</b> If a volunteer's compliance isn't finished, the hours are still recorded and a reminder shows what's missing. Whoever logged the hours gets one notification a day for that volunteer.</p>
+<p>Registrations only move with the buttons on the registration itself, so every step is recorded and approved by the right role.</p>
+<p class="note">Being looked at: a narrower <b>VAV Compliance Officer</b> role, so officers can run registrations without the wider HR access that HR User gives. Until it's agreed, HR User and HR Manager stay as above.</p>
 </div>
 <div class="mock" aria-label="Example of the progress view">
 <h3>Example volunteer</h3>
 <div class="bar"><span class="on"></span><span class="on"></span><span></span><span></span><span></span></div>
 <div class="labels"><span>Draft</span><span>In Progress</span><span>Documents</span><span>Survey</span><span>Done</span></div>
-<div class="next"><b>Next: an HR User must Approve</b>Missing: nothing. Session details ready for review.</div>
-<div class="btns"><span>Approve</span><span>Reject</span><span>Later</span></div>
-<p class="note">Example only. The live version is being built in vav.</p>
+<div class="next"><b>Next: an HR User must Approve (to Documents Pending).</b>Missing: SIM evidence, survey.</div>
+<ul class="items">
+<li><span>SIM evidence</span><span class="btn go">Complete now</span><span class="btn">Later</span></li>
+<li><span>Survey</span><span class="btn go">Complete now</span><span class="btn">Later</span></li>
+</ul>
+<p class="note">The Approve and Reject buttons are the usual ones at the top of the registration; they only appear for someone with the right role.</p>
 </div>
 </div>
 </section>
