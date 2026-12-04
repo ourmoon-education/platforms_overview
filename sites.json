@@ -1,0 +1,156 @@
+{
+  "updated": "2026-12-04",
+  "note": "Every fact on the map lives here. Edit this file only; index.html draws from it. No secrets, no personal data, no names of role-holders.",
+  "groups": [
+    { "id": "frappe", "label": "Frappe sites", "hint": "Records, money, staff, approvals and audit trails" },
+    { "id": "core", "label": "Core", "hint": "One record and one wallet per person" },
+    { "id": "appwrite", "label": "Appwrite apps", "hint": "Public, kiosk and standalone tools" },
+    { "id": "outside", "label": "Outside services", "hint": "Run by other companies" }
+  ],
+  "statuses": {
+    "live": "Live",
+    "waiting": "Live, waiting on a step",
+    "parked": "Parked"
+  },
+  "sites": [
+    {
+      "id": "portal", "group": "frappe", "name": "Scholars Portal", "address": "portal.ourmoon.org",
+      "purpose": "OME students: scholarships, the YLP, CareerPath, alumni and the directory.",
+      "users": "OME students and alumni; OME staff.",
+      "signin": "Google (Our Moon accounts).",
+      "status": "live",
+      "guide": null
+    },
+    {
+      "id": "vav", "group": "frappe", "name": "VAV", "address": "vav.ourmoon.org",
+      "purpose": "Staff and work: HR, volunteers, timesheets and compliance, with ERPNext accounts for Our Moon Zambia.",
+      "users": "VAV staff, volunteers, managers and finance.",
+      "signin": "Google (Our Moon accounts).",
+      "status": "live",
+      "guide": { "label": "VAV guide", "url": "https://vav.ourmoon.org/vav-guide" }
+    },
+    {
+      "id": "agriculture", "group": "frappe", "name": "Agriculture", "address": "vav.ourmoon.org/app/our-lands",
+      "purpose": "The farm on top of VAV's work records: lands and areas, crops, nursery, livestock, harvests, cost and yield.",
+      "users": "Farm leads and VAV staff.",
+      "signin": "As VAV (it runs inside vav).",
+      "status": "live",
+      "guide": null
+    },
+    {
+      "id": "learn", "group": "frappe", "name": "Learn", "address": "learn.ourmoon.org",
+      "purpose": "Public courses, linked to applications through OME Apply.",
+      "users": "Learners and applicants; course staff.",
+      "signin": "A learner account, or Google for Our Moon accounts.",
+      "status": "live",
+      "guide": null
+    },
+    {
+      "id": "core", "group": "core", "name": "Core", "address": "core.ourmoon.org",
+      "purpose": "The person registry and the universal wallet (student, staff and personal pockets), mobile money, \"Pay with wallet\" for websites, settlements with separate businesses, and posting to vav's accounts.",
+      "parts": ["Person registry", "Universal wallet", "Mobile money (pawaPay)", "Pay with wallet (/pay)", "My Wallet", "Wallet Admin", "Settlements", "Posting to vav"],
+      "users": "Our Moon office and finance; everyone with a wallet (My Wallet); the connected apps.",
+      "signin": "Our Moon email (Google) for staff. My Wallet: NRC and date of birth, or an Our Moon email.",
+      "status": "waiting",
+      "status_note": "Payments run on pawaPay's sandbox: no real money moves until pawaPay production is set up.",
+      "guide": { "label": "How Core works", "url": "https://core.ourmoon.org/core-guide" }
+    },
+    {
+      "id": "apply", "group": "appwrite", "name": "OME Apply", "address": "apply.ourmoon.org",
+      "purpose": "Applications and onboarding for OME programmes; accepted students are handed to the Scholars Portal.",
+      "users": "Applicants (public); OME staff.",
+      "signin": "Applicants with their email; staff with Google.",
+      "status": "live",
+      "guide": null
+    },
+    {
+      "id": "reports", "group": "appwrite", "name": "Reports", "address": "read.ourmoon.org.uk",
+      "purpose": "The document viewer for reports and cards (a flipbook); older reports.ourmoon.org.uk links keep working.",
+      "users": "Anyone with a link; Reports staff publish.",
+      "signin": "Readers: none. Staff: Google (Our Moon accounts).",
+      "status": "live",
+      "guide": null
+    },
+    {
+      "id": "kiosk-wnd", "group": "appwrite", "name": "Kiosk – WND", "address": "wnd.ourmoon.org",
+      "purpose": "Will & The Dreadz's shop: the public shop with counter codes, the till and the admin. A separate business.",
+      "users": "Customers (no sign-in); WND cashiers and managers.",
+      "signin": "Staff: email and password, or Google; only WND staff get in.",
+      "status": "waiting",
+      "status_note": "Cash is live. Wallet, mobile money and paying online are built and switched off until Core's keys and pawaPay go live.",
+      "guide": null
+    },
+    {
+      "id": "kiosk-om", "group": "appwrite", "name": "Kiosk – Our Moon", "address": "kiosk.ourmoon.org",
+      "purpose": "The food app for the Cafeteria and the Restaurant: menus, the till, the kitchen board and the cash-up.",
+      "users": "Customers (no sign-in); food staff (cashiers and managers).",
+      "signin": "Staff: Google (Our Moon accounts).",
+      "status": "waiting",
+      "status_note": "Deployed with cash. Waiting for the staff list and the menus; wallet and mobile money are built and switched off until Core goes live.",
+      "guide": null
+    },
+    {
+      "id": "nyika", "group": "appwrite", "name": "Nyika Exchange", "address": "nyika.ourmoon.org",
+      "purpose": "Zambian land and property: a register, two-verifier checks, listings and offers, a conveyancing tracker and rentals. Nyika never holds sale money or rent.",
+      "users": "The public (buyers, sellers, landlords, tenants); Nyika verifiers and staff.",
+      "signin": "Email and password, or Google.",
+      "status": "live",
+      "guide": null
+    },
+    {
+      "id": "otp", "group": "appwrite", "name": "OTP Inbox", "address": "otp.ourmoon.org",
+      "purpose": "A shared inbox for one-time codes sent by SMS to Our Moon's number.",
+      "users": "The OTP team.",
+      "signin": "Google (Our Moon accounts).",
+      "status": "live",
+      "guide": null
+    },
+    {
+      "id": "mobile", "group": "appwrite", "name": "Mobile app", "address": null,
+      "purpose": "An idea for students' wallet and ordering, VAV clock-in and offline farm logs.",
+      "users": "—",
+      "signin": "—",
+      "status": "parked",
+      "status_note": "Not planned for now.",
+      "guide": null
+    },
+    {
+      "id": "pawapay", "group": "outside", "name": "pawaPay", "address": null,
+      "purpose": "Mobile money for Airtel, MTN and Zamtel: the payer approves a prompt on their phone. Lenco can be added later.",
+      "users": "Core only.",
+      "signin": "—",
+      "status": "waiting",
+      "status_note": "Sandbox now; production after sign-up with the company documents.",
+      "guide": null
+    },
+    {
+      "id": "telnyx", "group": "outside", "name": "Telnyx", "address": null,
+      "purpose": "Receives SMS codes and passes them to the OTP Inbox.",
+      "users": "OTP Inbox only.",
+      "signin": "—",
+      "status": "live",
+      "guide": null
+    },
+    {
+      "id": "google", "group": "outside", "name": "Google", "address": null,
+      "purpose": "Sign-in: Google Workspace for Our Moon accounts, and Google accounts on Nyika and for WND staff.",
+      "users": "Every app with Google sign-in.",
+      "signin": "—",
+      "status": "live",
+      "guide": null
+    }
+  ],
+  "links": [
+    { "from": "portal", "to": "core", "label": "people sync", "kind": "people" },
+    { "from": "vav", "to": "core", "label": "people sync", "kind": "people" },
+    { "from": "core", "to": "vav", "label": "live posting to accounts", "kind": "money" },
+    { "from": "kiosk-wnd", "to": "core", "label": "wallet, mobile money, Pay with wallet; Core's events back", "kind": "money" },
+    { "from": "kiosk-om", "to": "core", "label": "wallet, mobile money, first-time NRC; Core's events back", "kind": "money" },
+    { "from": "nyika", "to": "core", "label": "small fees (switched off)", "kind": "money", "off": true },
+    { "from": "core", "to": "pawapay", "label": "mobile money", "kind": "money" },
+    { "from": "apply", "to": "portal", "label": "accepted students", "kind": "people" },
+    { "from": "apply", "to": "learn", "label": "courses for applicants", "kind": "people" },
+    { "from": "telnyx", "to": "otp", "label": "SMS codes", "kind": "events" },
+    { "from": "agriculture", "to": "vav", "label": "runs inside vav; reads timesheets", "kind": "people" }
+  ]
+}
