@@ -1,60 +1,230 @@
 <!doctype html>
-<html lang="en">
+<html lang="en-GB">
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta name="description" content="Our Moon platform overview, including the VAV compliance guide and platform map.">
-  <title>Our Moon | Platform Overview</title>
+  <meta name="description" content="How Our Moon's websites and services fit together around the Our Moon Wallet.">
+  <title>Our Moon · Platform map</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Raleway:wght@600;700;800&display=swap" rel="stylesheet">
   <style>
-    :root { color-scheme: light; --green: #00463c; --lime: #e6f4a8; --ink: #17332d; --muted: #526660; --line: #dce6e1; --paper: #f5f8f6; }
+    /* Our Moon Education brand, kept quiet: slate text on white, teal for
+       the primary accent, mint and yellow only as soft highlights. Body text is slate on white (6.2:1). */
+    :root {
+      --teal: #128f8b; --teal-d: #0d6e6b; --mint: #aad4cd; --mint-l: #e9f4f2; --yellow: #e4eb62; --yellow-l: #f7f9d6;
+      --slate: #496763; --ink: #2f4542; --line: #dcebe8; --bg: #f6faf9; --card: #fff; --pink: #d166a7; --blue: #4867ef;
+      --head: 'Raleway', 'Trebuchet MS', 'Segoe UI', system-ui, sans-serif;
+      --body: 'Trebuchet MS', 'Segoe UI', system-ui, sans-serif;
+    }
     * { box-sizing: border-box; }
-    body { margin: 0; color: var(--ink); background: var(--paper); font: 16px/1.6 system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif; }
-    header { background: var(--green); color: white; padding: 3.5rem 1.25rem; }
-    .wrap { width: min(100% - 2rem, 960px); margin-inline: auto; }
-    h1, h2 { line-height: 1.15; }
-    h1 { margin: 0; font-size: clamp(2.2rem, 6vw, 3.6rem); }
-    header p { max-width: 62ch; color: var(--lime); font-size: 1.1rem; margin-bottom: 0; }
-    main { padding-block: 2rem 4rem; }
-    .cards { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 300px), 1fr)); gap: 1.25rem; }
-    .card { background: white; border: 1px solid var(--line); border-radius: 14px; padding: 1.4rem; box-shadow: 0 4px 18px #17332d0a; }
-    .card h2 { margin: 0 0 .5rem; font-size: 1.35rem; }
-    .card p { color: var(--muted); }
-    .button { display: inline-block; border-radius: 8px; padding: .65rem 1rem; background: var(--green); color: white; text-decoration: none; font-weight: 650; }
-    .button:hover, .button:focus-visible { background: #006253; text-decoration: underline; }
-    .map { margin-top: 1.5rem; padding: 1rem; background: white; border: 1px solid var(--line); border-radius: 14px; }
-    .map img { display: block; width: 100%; height: auto; border-radius: 8px; }
-    .map p { margin: .75rem 0 0; color: var(--muted); }
-    footer { border-top: 1px solid var(--line); padding: 1.25rem; color: var(--muted); font-size: .9rem; }
+    body { margin: 0; background: var(--bg); color: var(--ink); font: 16px/1.5 var(--body); }
+    a { color: var(--blue); }
+    .wrap { width: min(100% - 32px, 1180px); margin: 0 auto; }
+    header { padding: 28px 0 8px; }
+    .brand { display: flex; align-items: center; gap: 10px; color: var(--slate); font: 700 13px var(--head); letter-spacing: .12em; text-transform: uppercase; }
+    .brand i { width: 26px; height: 26px; border-radius: 8px; background: var(--teal); display: inline-grid; place-items: center; }
+    .brand i::after { content: ""; width: 10px; height: 10px; border-radius: 50%; background: var(--yellow); }
+    h1 { font: 800 clamp(28px, 4vw, 40px)/1.15 var(--head); margin: 14px 0 6px; }
+    .lede { max-width: 70ch; color: var(--slate); margin: 0; }
+    .meta { display: flex; flex-wrap: wrap; gap: 8px 18px; margin: 14px 0 0; font-size: 14px; color: var(--slate); }
+    .meta a { color: var(--teal-d); }
+    .legend { display: flex; flex-wrap: wrap; gap: 6px 16px; margin: 18px 0 0; font-size: 13px; color: var(--slate); }
+    .legend span { display: inline-flex; align-items: center; gap: 6px; }
+    .dot { width: 9px; height: 9px; border-radius: 50%; display: inline-block; }
+    .dot.live { background: var(--teal); } .dot.waiting { background: #c9a227; } .dot.parked { background: #9aa9a6; }
+    .sw { width: 18px; height: 0; border-top: 2px solid; display: inline-block; }
+    .sw.people { border-color: var(--teal); } .sw.money { border-color: var(--pink); } .sw.events { border-color: var(--blue); } .sw.off { border-top-style: dashed; border-color: #9aa9a6; }
+
+    /* The map: students and staff | the wallet, with partners under it | shops and services. */
+    .map { position: relative; margin: 22px 0 40px; display: grid; grid-template-columns: 1fr 1.05fr 1fr; gap: 26px 56px; align-items: start; }
+    .col { position: relative; z-index: 1; display: grid; gap: 12px; }
+    .col h2 { margin: 0 0 2px; font: 700 13px var(--head); letter-spacing: .1em; text-transform: uppercase; color: var(--slate); }
+    .col h2 small { display: block; font: 400 12.5px var(--body); letter-spacing: 0; text-transform: none; }
+    .col.wallet { grid-column: 2; grid-row: 1; }
+    .col.partners { grid-column: 2; grid-row: 2; }
+    .col.people { grid-column: 1; grid-row: 1 / span 2; }
+    .col.services { grid-column: 3; grid-row: 1 / span 2; }
+    .site { width: 100%; text-align: left; background: var(--card); border: 1px solid var(--line); border-radius: 14px; padding: 12px 14px; cursor: pointer;
+      font: inherit; color: inherit; display: grid; gap: 2px; box-shadow: 0 1px 2px rgba(47,69,66,.04); transition: border-color .15s, box-shadow .15s, opacity .2s, transform .15s; }
+    .site:hover { border-color: var(--mint); box-shadow: 0 6px 18px -10px rgba(47,69,66,.35); transform: translateY(-1px); }
+    .site:focus-visible { outline: 3px solid var(--yellow); outline-offset: 2px; }
+    .site .t { display: flex; align-items: center; gap: 8px; font: 700 15.5px var(--head); }
+    .site .a { font-size: 13px; color: var(--slate); overflow-wrap: anywhere; }
+    .site .p { font-size: 13.5px; color: var(--slate); display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; overflow: hidden; }
+    .site.hub { background: linear-gradient(180deg, #fff, var(--mint-l)); border-color: var(--mint); padding: 16px; }
+    .site.hub .parts { display: flex; flex-wrap: wrap; gap: 6px; margin-top: 8px; }
+    .site.hub .parts span { font-size: 12px; background: #fff; border: 1px solid var(--line); border-radius: 999px; padding: 2px 9px; color: var(--ink); }
+    .site.hub .parts span.hl { background: var(--yellow-l); border-color: #d9de8a; }
+    .site.parked { border-style: dashed; background: transparent; }
+    .site.sub { margin-left: 18px; width: calc(100% - 18px); }
+    .site.on { border-color: var(--teal); box-shadow: 0 0 0 3px rgba(18,143,139,.18); }
+    .map.focus .site:not(.on):not(.near) { opacity: .38; }
+    .site.near { border-color: var(--mint); }
+    svg.lines { position: absolute; inset: 0; width: 100%; height: 100%; z-index: 0; pointer-events: none; overflow: visible; }
+    svg.lines path { fill: none; stroke-width: 1.6; opacity: .45; transition: opacity .2s, stroke-width .2s; }
+    svg.lines path.people { stroke: var(--teal); } svg.lines path.money { stroke: var(--pink); } svg.lines path.events { stroke: var(--blue); }
+    svg.lines path.off { stroke: #9aa9a6; stroke-dasharray: 5 5; }
+    .map.focus svg.lines path { opacity: .1; }
+    .map.focus svg.lines path.hl { opacity: 1; stroke-width: 2.6; }
+
+    /* The panel for one site */
+    .panel { position: fixed; z-index: 10; top: 16px; right: 16px; bottom: 16px; width: min(400px, calc(100vw - 32px)); background: #fff; border: 1px solid var(--line);
+      border-radius: 18px; box-shadow: 0 24px 60px -24px rgba(47,69,66,.45); padding: 22px 22px 20px; overflow: auto; transform: translateX(calc(100% + 32px)); transition: transform .25s ease; }
+    .panel.open { transform: none; }
+    .panel .x { position: absolute; top: 12px; right: 12px; width: 40px; height: 40px; border-radius: 10px; border: 1px solid var(--line); background: #fff; cursor: pointer; font-size: 20px; color: var(--slate); }
+    .panel h3 { font: 800 22px/1.2 var(--head); margin: 0 44px 4px 0; }
+    .panel .addr { font-size: 14px; } .panel .addr a { color: var(--teal-d); }
+    .badge { display: inline-flex; align-items: center; gap: 6px; font-size: 12.5px; padding: 3px 10px; border-radius: 999px; background: var(--mint-l); margin: 10px 0 4px; }
+    .badge.waiting { background: #fbf3d4; } .badge.parked { background: #eef1f0; }
+    .panel dl { margin: 14px 0 0; display: grid; gap: 12px; }
+    .panel dt { font: 700 12px var(--head); letter-spacing: .08em; text-transform: uppercase; color: var(--slate); }
+    .panel dd { margin: 2px 0 0; }
+    .panel ul.conn { list-style: none; padding: 0; margin: 4px 0 0; display: grid; gap: 6px; }
+    .panel ul.conn button { width: 100%; text-align: left; border: 1px solid var(--line); background: #fff; border-radius: 10px; padding: 8px 10px; cursor: pointer; font: inherit; display: flex; gap: 8px; align-items: center; }
+    .panel ul.conn button:hover { border-color: var(--mint); }
+    .panel .note { font-size: 13.5px; color: var(--slate); }
+    footer { border-top: 1px solid var(--line); padding: 18px 0 40px; font-size: 13.5px; color: var(--slate); display: flex; flex-wrap: wrap; gap: 10px 24px; }
+
+    @media (max-width: 860px) {
+      .map { grid-template-columns: 1fr; gap: 22px; }
+      .col.wallet, .col.partners, .col.people, .col.services { grid-column: 1; grid-row: auto; }
+      .col.people { order: 2; } .col.wallet { order: 1; } .col.services { order: 3; } .col.partners { order: 4; }
+      svg.lines { display: none; }
+      .panel { top: auto; left: 0; right: 0; bottom: 0; width: 100%; max-height: 82vh; border-radius: 18px 18px 0 0; transform: translateY(105%); }
+    }
+    @media (prefers-reduced-motion: reduce) { .site, .panel, svg.lines path { transition: none; } }
   </style>
 </head>
 <body>
-  <header>
-    <div class="wrap">
-      <h1>Our Moon platform overview</h1>
-      <p>Quick access to the platform map and the VAV volunteer compliance guide.</p>
+  <header class="wrap">
+    <div class="brand"><i aria-hidden="true"></i>Our Moon Education</div>
+    <h1>Platform map</h1>
+    <p class="lede">Our Moon's websites and services, what each is for, who uses it and how they fit together around the Our Moon Wallet. Click one to see more; its connections light up.</p>
+    <div class="meta"><span id="updated"></span><a href="platform-map.png" download>Download the map as a picture (PNG)</a></div>
+    <div class="legend" aria-label="Key">
+      <span><i class="dot live"></i>Live</span><span><i class="dot waiting"></i>Coming soon</span>
+      <span><i class="sw people"></i>People</span><span><i class="sw money"></i>Wallet and money</span><span><i class="sw off"></i>Coming soon</span>
     </div>
   </header>
   <main class="wrap">
-    <section class="cards" aria-label="Platform resources">
-      <article class="card">
-        <h2>VAV Compliance Guide</h2>
-        <p>See who handles each stage of volunteer registration, the roles involved, and what volunteers need to do.</p>
-        <a class="button" href="VAV%20Compliance%20Guide.html">Open the guide</a>
-      </article>
-      <article class="card">
-        <h2>Our Moon Platform Map</h2>
-        <p>View or download the platform map.</p>
-        <a class="button" href="Our%20Moon%20Platform%20Map.png" target="_blank" rel="noopener">Open the map</a>
-      </article>
-    </section>
-    <section class="map" aria-labelledby="map-title">
-      <h2 id="map-title">Platform map</h2>
-      <a href="Our%20Moon%20Platform%20Map.png" target="_blank" rel="noopener" aria-label="Open the full-size Our Moon Platform Map">
-        <img src="Our%20Moon%20Platform%20Map.png" alt="Our Moon Platform Map" loading="lazy">
-      </a>
-      <p>Select the map to open the full-size image.</p>
-    </section>
+    <div class="map" id="map" aria-label="Platform map">
+      <svg class="lines" id="lines" aria-hidden="true"></svg>
+      <p id="loading">Loading the map…</p>
+    </div>
   </main>
-  <footer><div class="wrap">Our Moon Education</div></footer>
+  <aside class="panel" id="panel" aria-hidden="true" role="dialog" aria-labelledby="p-name" tabindex="-1"></aside>
+  <footer class="wrap"><span>A high-level overview. Staff guides live inside each app.</span></footer>
+  <script>
+    const $ = (s, el = document) => el.querySelector(s);
+    const esc = (s) => String(s ?? '').replace(/[&<>"']/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' })[c]);
+    let data = null;
+    let current = null;
+    let opener = null;
+
+    function siteHtml(s) {
+      const cls = ['site', s.status === 'parked' ? 'parked' : '', s.parts ? 'hub' : '', s.sub ? 'sub' : ''].join(' ');
+      return `<button class="${cls}" data-id="${esc(s.id)}" aria-haspopup="dialog">
+        <span class="t"><i class="dot ${esc(s.status)}" aria-label="${esc(data.statuses[s.status])}"></i>${esc(s.name)}</span>
+        ${s.address ? `<span class="a">${esc(s.address)}</span>` : ''}
+        <span class="p">${esc(s.purpose)}</span>
+        ${s.parts ? `<span class="parts">${s.parts.map((p, i) => `<span class="${i === 1 ? 'hl' : ''}">${esc(p)}</span>`).join('')}</span>` : ''}
+      </button>`;
+    }
+
+    function draw() {
+      const map = $('#map');
+      $('#loading')?.remove();
+      for (const g of data.groups) {
+        const col = document.createElement('div');
+        col.className = `col ${g.id}`;
+        col.innerHTML = `<h2>${esc(g.label)}<small>${esc(g.hint)}</small></h2>${data.sites.filter((s) => s.group === g.id).map(siteHtml).join('')}`;
+        map.append(col);
+      }
+      $('#updated').textContent = `Updated ${new Date(data.updated).toLocaleDateString('en-GB', { day: 'numeric', month: 'long', year: 'numeric' })}`;
+      map.addEventListener('click', (e) => { const b = e.target.closest('.site'); if (b) { opener = b; open(b.dataset.id); } });
+      lines();
+      new ResizeObserver(lines).observe(map);
+      const fromHash = decodeURIComponent(location.hash.slice(1));
+      if (data.sites.some((s) => s.id === fromHash)) open(fromHash);
+    }
+
+    // Connection lines between the cards (desktop layout).
+    function lines() {
+      const svg = $('#lines');
+      const map = $('#map');
+      if (getComputedStyle(svg).display === 'none') return;
+      const box = map.getBoundingClientRect();
+      const r = (id) => { const el = map.querySelector(`.site[data-id="${id}"]`); if (!el) return null; const b = el.getBoundingClientRect(); return { l: b.left - box.left, r: b.right - box.left, t: b.top - box.top, b: b.bottom - box.top, cx: (b.left + b.right) / 2 - box.left, cy: (b.top + b.bottom) / 2 - box.top }; };
+      svg.innerHTML = data.links.map((k, i) => {
+        const a = r(k.from); const b = r(k.to);
+        if (!a || !b) return '';
+        let d;
+        if (Math.abs(a.cx - b.cx) < 40) { // same column: a bracket on the left side
+          const x = Math.min(a.l, b.l) - 10;
+          d = `M${a.l} ${a.cy} H${x} V${b.cy} H${b.l}`;
+        } else {
+          const [p, q] = a.cx < b.cx ? [a, b] : [b, a];
+          const x1 = p.r; const x2 = q.l; const mx = (x1 + x2) / 2;
+          const y1 = p.cy + (i % 3 - 1) * 6; const y2 = q.cy + (i % 3 - 1) * 6;
+          d = `M${x1} ${y1} C${mx} ${y1}, ${mx} ${y2}, ${x2} ${y2}`;
+        }
+        return `<path d="${d}" class="${esc(k.kind)}${k.off ? ' off' : ''}" data-a="${esc(k.from)}" data-b="${esc(k.to)}"></path>`;
+      }).join('');
+      if (current) highlight(current);
+    }
+
+    function highlight(id) {
+      const map = $('#map');
+      const near = new Set(data.links.filter((k) => k.from === id || k.to === id).flatMap((k) => [k.from, k.to]));
+      map.classList.toggle('focus', Boolean(id));
+      map.querySelectorAll('.site').forEach((el) => { el.classList.toggle('on', el.dataset.id === id); el.classList.toggle('near', el.dataset.id !== id && near.has(el.dataset.id)); });
+      map.querySelectorAll('svg.lines path').forEach((p) => p.classList.toggle('hl', p.dataset.a === id || p.dataset.b === id));
+    }
+
+    function open(id) {
+      const s = data.sites.find((x) => x.id === id);
+      if (!s) return;
+      current = id;
+      highlight(id);
+      const name = (x) => data.sites.find((y) => y.id === x)?.name ?? x;
+      const conns = data.links.filter((k) => k.from === id || k.to === id);
+      const panel = $('#panel');
+      const url = s.address ? `https://${s.address}` : null;
+      panel.innerHTML = `
+        <button class="x" id="close" aria-label="Close">×</button>
+        <h3 id="p-name">${esc(s.name)}</h3>
+        ${url ? `<div class="addr"><a href="${esc(url)}" rel="noopener">${esc(s.address)}</a></div>` : ''}
+        <span class="badge ${esc(s.status)}"><i class="dot ${esc(s.status)}"></i>${esc(data.statuses[s.status])}</span>
+        ${s.status_note ? `<p class="note">${esc(s.status_note)}</p>` : ''}
+        <dl>
+          <div><dt>What it's for</dt><dd>${esc(s.purpose)}</dd></div>
+          ${s.parts ? `<div><dt>Inside</dt><dd>${s.parts.map(esc).join(' · ')}</dd></div>` : ''}
+          <div><dt>Who uses it</dt><dd>${esc(s.users)}</dd></div>
+          ${s.signin && s.signin !== '—' ? `<div><dt>Sign-in</dt><dd>${esc(s.signin)}</dd></div>` : ''}
+          <div><dt>Connects to</dt><dd>${conns.length ? `<ul class="conn">${conns.map((k) => { const other = k.from === id ? k.to : k.from; return `<li><button data-go="${esc(other)}"><i class="sw ${esc(k.kind)}${k.off ? ' off' : ''}"></i><span><b>${esc(name(other))}</b>: ${esc(k.label)}</span></button></li>`; }).join('')}</ul>` : 'Stands alone.'}</dd></div>
+        </dl>`;
+      panel.classList.add('open');
+      panel.setAttribute('aria-hidden', 'false');
+      history.replaceState(null, '', `#${id}`);
+      $('#close').onclick = close;
+      panel.querySelectorAll('[data-go]').forEach((b) => (b.onclick = () => open(b.dataset.go)));
+      $('#close').focus();
+    }
+
+    function close() {
+      current = null;
+      highlight(null);
+      const panel = $('#panel');
+      panel.classList.remove('open');
+      panel.setAttribute('aria-hidden', 'true');
+      history.replaceState(null, '', location.pathname);
+      opener?.focus();
+    }
+    document.addEventListener('keydown', (e) => { if (e.key === 'Escape' && current) close(); });
+
+    fetch('sites.json', { cache: 'no-cache' }).then((r) => r.json()).then((d) => { data = d; draw(); })
+      .catch(() => { $('#loading').textContent = 'The map could not load. Download the picture above instead.'; });
+  </script>
 </body>
 </html>

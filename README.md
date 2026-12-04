@@ -1,18 +1,29 @@
-# Our Moon Platform Overview
+# Our Moon platform map
 
-A small static website for publishing the two resources in this repository:
+A public, high-level map of Our Moon's websites and services: what each is for, who uses it, and how they fit together around the Our Moon Wallet. It is published with GitHub Pages from `main`.
 
-- **VAV Compliance Guide** — `VAV Compliance Guide.html`
-- **Our Moon Platform Map** — `Our Moon Platform Map.png`
+## What's in the repo
 
-The site homepage (`index.html`) links to the guide and map, and displays the map preview. No build tools or dependencies are required.
+| File | What it is |
+|---|---|
+| `index.html` | The map page: plain HTML, CSS and JavaScript, no build step. Click a card to see more; its connections light up. A link like `index.html#wallet` opens one card directly |
+| `sites.json` | Every fact on the map. The page draws everything from this file |
+| `platform-map.png` | A picture of the map, offered as a download. Take a new one whenever `sites.json` changes |
 
-## Publish with GitHub Pages
+## Keep it public-safe
 
-1. Open this repository on GitHub and select **Settings**.
-2. In the sidebar, open **Pages**.
-3. Under **Build and deployment**, choose **Deploy from a branch**.
-4. Select the `main` branch and the `/(root)` folder, then select **Save**.
-5. Wait for the Pages deployment to finish. The published URL will appear in the Pages settings.
+This map is public. It stays high-level:
 
-The site uses the existing guide and map files at the repository root, so keep those filenames unchanged (including spaces) unless you also update the links in `index.html`.
+- no secrets, personal data, phone numbers or names of people;
+- no internal system names, server or hosting details, or function names;
+- no addresses of staff or admin pages: list only addresses the public uses.
+
+## Updating the map
+
+Edit `sites.json`, then open a pull request:
+
+- **A card** (`sites`): `id` (short, unique), `group` (`people`, `wallet`, `partners` or `services`), `name`, `address` (a public address without `https://`, or `null`), `purpose`, `users`, `signin`, `status` (`live` or `waiting`, shown as "Coming soon"), and optionally `status_note`, `parts` and `sub` (an indented card).
+- **A connection** (`links`): `from`, `to` (card ids), a short `label`, and `kind`: `people` or `money`. Add `"off": true` for something that is coming soon.
+- Change `updated` to the date.
+
+To check it locally, run `python3 -m http.server` in this folder and open http://localhost:8000. Opening `index.html` straight from disk won't load `sites.json` in most browsers.
