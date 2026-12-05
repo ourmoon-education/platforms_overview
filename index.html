@@ -80,6 +80,10 @@
     .panel dl { margin: 14px 0 0; display: grid; gap: 12px; }
     .panel dt { font: 700 12px var(--head); letter-spacing: .08em; text-transform: uppercase; color: var(--slate); }
     .panel dd { margin: 2px 0 0; }
+    .panel ul.links { list-style: none; padding: 0; margin: 4px 0 0; display: grid; gap: 6px; }
+    .panel ul.links li { display: grid; gap: 1px; border: 1px solid var(--line); background: #fff; border-radius: 10px; padding: 7px 10px; }
+    .panel ul.links a { font-weight: 700; color: var(--teal-d); text-decoration: none; } .panel ul.links a:hover { text-decoration: underline; }
+    .panel ul.links small { color: var(--slate); font-size: 12px; word-break: break-all; }
     .panel ul.conn { list-style: none; padding: 0; margin: 4px 0 0; display: grid; gap: 6px; }
     .panel ul.conn button { width: 100%; text-align: left; border: 1px solid var(--line); background: #fff; border-radius: 10px; padding: 8px 10px; cursor: pointer; font: inherit; display: flex; gap: 8px; align-items: center; }
     .panel ul.conn button:hover { border-color: var(--mint); }
@@ -104,7 +108,7 @@
     <div class="meta"><span id="updated"></span><a href="platform-map.png" download>Download the map as a picture (PNG)</a></div>
     <div class="legend" aria-label="Key">
       <span><i class="dot live"></i>Live</span><span><i class="dot waiting"></i>Coming soon</span>
-      <span><i class="sw people"></i>People</span><span><i class="sw money"></i>Wallet and money</span><span><i class="sw off"></i>Coming soon</span>
+      <span><i class="sw people"></i>People</span><span><i class="sw money"></i>Wallet and money</span><span><i class="sw events"></i>Messages</span><span><i class="sw off"></i>Coming soon</span>
     </div>
   </header>
   <main class="wrap">
@@ -202,6 +206,7 @@
           ${s.parts ? `<div><dt>Inside</dt><dd>${s.parts.map(esc).join(' · ')}</dd></div>` : ''}
           <div><dt>Who uses it</dt><dd>${esc(s.users)}</dd></div>
           ${s.signin && s.signin !== '—' ? `<div><dt>Sign-in</dt><dd>${esc(s.signin)}</dd></div>` : ''}
+          ${s.links?.length ? `<div><dt>Links</dt><dd><ul class="links">${s.links.map((l) => `<li><a href="${esc(l.url)}" target="_blank" rel="noopener">${esc(l.label)}</a><small>${esc(l.url.replace(/^https:\/\//, ''))}</small></li>`).join('')}</ul></dd></div>` : ''}
           <div><dt>Connects to</dt><dd>${conns.length ? `<ul class="conn">${conns.map((k) => { const other = k.from === id ? k.to : k.from; return `<li><button data-go="${esc(other)}"><i class="sw ${esc(k.kind)}${k.off ? ' off' : ''}"></i><span><b>${esc(name(other))}</b>: ${esc(k.label)}</span></button></li>`; }).join('')}</ul>` : 'Stands alone.'}</dd></div>
         </dl>`;
       panel.classList.add('open');

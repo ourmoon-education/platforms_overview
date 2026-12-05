@@ -10,6 +10,8 @@ A public, high-level map of Our Moon's websites and services: what each is for, 
 | `sites.json` | Every fact on the map. The page draws everything from this file |
 | `platform-map.png` | A picture of the map, offered as a download. Take a new one whenever `sites.json` changes |
 
+> **Temporary (2026-12-05):** at Thomas's request each card also lists staff, admin and console links for his own use. Remove the `links` (and the staff addresses) or take the page down before sharing it more widely.
+
 ## Keep it public-safe
 
 This map is public. It stays high-level:
