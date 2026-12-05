@@ -1,5 +1,5 @@
 {
-  "updated": "2026-12-04",
+  "updated": "2026-12-05",
   "note": "Every fact on the map lives here; index.html draws from it. This map is public: keep it high-level. No secrets, personal data, names of people, internal system names, server or hosting details, function names, or addresses of staff or admin pages.",
   "groups": [
     { "id": "people", "label": "Students and staff", "hint": "Learning, applications, and the people who run Our Moon" },
@@ -53,8 +53,8 @@
       "parts": ["One record per person", "Student, staff and personal pockets", "Mobile money", "Pay with wallet on our websites"],
       "users": "Students, staff and everyone else with a wallet.",
       "signin": "Our Moon Google account, or an identity check for people without one.",
-      "status": "waiting",
-      "status_note": "Being tested. No real money moves yet."
+      "status": "live",
+      "status_note": "Paying with the wallet is live. Mobile money is coming soon."
     },
     {
       "id": "mobile-money", "group": "partners", "name": "Mobile money", "address": null,
@@ -77,7 +77,7 @@
       "users": "Customers, with no account needed.",
       "signin": "Customers: none.",
       "status": "live",
-      "status_note": "Cash is live. Paying by wallet or mobile money is coming soon."
+      "status_note": "Cash and the Our Moon wallet are live. Mobile money is coming soon."
     },
     {
       "id": "food", "group": "services", "name": "Our Moon food", "address": "kiosk.ourmoon.org",
@@ -85,7 +85,7 @@
       "users": "Customers, with no account needed.",
       "signin": "Customers: none.",
       "status": "live",
-      "status_note": "Cash is live. Paying by wallet or mobile money is coming soon."
+      "status_note": "Cash and the Our Moon wallet are live. Mobile money is coming soon."
     },
     {
       "id": "nyika", "group": "services", "name": "Nyika Exchange", "address": "nyika.ourmoon.org",
@@ -109,8 +109,8 @@
     { "from": "apply", "to": "portal", "label": "accepted students", "kind": "people" },
     { "from": "apply", "to": "learn", "label": "courses for applicants", "kind": "people" },
     { "from": "farm", "to": "staff", "label": "part of the staff records", "kind": "people" },
-    { "from": "wnd", "to": "wallet", "label": "pay with wallet or mobile money (coming soon)", "kind": "money", "off": true },
-    { "from": "food", "to": "wallet", "label": "pay with wallet or mobile money (coming soon)", "kind": "money", "off": true },
+    { "from": "wnd", "to": "wallet", "label": "pay with the Our Moon wallet", "kind": "money" },
+    { "from": "food", "to": "wallet", "label": "pay with the Our Moon wallet", "kind": "money" },
     { "from": "wallet", "to": "mobile-money", "label": "top-ups and payments", "kind": "money" }
   ]
 }
