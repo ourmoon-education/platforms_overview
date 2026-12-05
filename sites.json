@@ -1,11 +1,27 @@
 {
   "updated": "2026-12-05",
-  "note": "Every fact on the map lives here; index.html draws from it. This map is public: keep it high-level. No secrets, personal data, names of people, internal system names, server or hosting details, function names, or addresses of staff or admin pages.",
+  "note": "Every fact on the map lives here; index.html draws from it. TEMPORARY (Thomas, 2026-12-05): staff, admin and console links are included for his own use; remove them, or take the page down, before sharing it more widely. Never secrets or personal data.",
   "groups": [
-    { "id": "people", "label": "Students and staff", "hint": "Learning, applications, and the people who run Our Moon" },
-    { "id": "wallet", "label": "Our Moon Wallet", "hint": "One record and one wallet per person" },
-    { "id": "partners", "label": "Partners", "hint": "Services run by other companies" },
-    { "id": "services", "label": "Shops and services", "hint": "For customers and the public" }
+    {
+      "id": "people",
+      "label": "Students and staff",
+      "hint": "Learning, applications, and the people who run Our Moon"
+    },
+    {
+      "id": "wallet",
+      "label": "Our Moon Wallet",
+      "hint": "One record and one wallet per person"
+    },
+    {
+      "id": "partners",
+      "label": "Partners",
+      "hint": "Services run by other companies"
+    },
+    {
+      "id": "services",
+      "label": "Shops and services",
+      "hint": "For customers and the public"
+    }
   ],
   "statuses": {
     "live": "Live",
@@ -13,104 +29,393 @@
   },
   "sites": [
     {
-      "id": "portal", "group": "people", "name": "Scholars Portal", "address": "portal.ourmoon.org",
+      "id": "portal",
+      "group": "people",
+      "name": "Scholars Portal",
+      "address": "portal.ourmoon.org",
       "purpose": "For OME students: scholarships, the Young Leaders Programme, CareerPath, alumni and the directory.",
       "users": "OME students and alumni.",
       "signin": "Our Moon Google account.",
-      "status": "live"
+      "status": "live",
+      "links": [
+        {
+          "label": "Scholars Portal",
+          "url": "https://portal.ourmoon.org"
+        },
+        {
+          "label": "Desk (staff)",
+          "url": "https://portal.ourmoon.org/app"
+        }
+      ]
     },
     {
-      "id": "learn", "group": "people", "name": "Learn", "address": "learn.ourmoon.org",
+      "id": "learn",
+      "group": "people",
+      "name": "Learn",
+      "address": "learn.ourmoon.org",
       "purpose": "Free online courses, some of them linked to OME applications.",
       "users": "Learners and applicants.",
       "signin": "A learner account.",
-      "status": "live"
+      "status": "live",
+      "links": [
+        {
+          "label": "Learn",
+          "url": "https://learn.ourmoon.org"
+        },
+        {
+          "label": "Desk (staff)",
+          "url": "https://learn.ourmoon.org/app"
+        }
+      ]
     },
     {
-      "id": "apply", "group": "people", "name": "OME Apply", "address": "apply.ourmoon.org",
+      "id": "apply",
+      "group": "people",
+      "name": "OME Apply",
+      "address": "apply.ourmoon.org",
       "purpose": "Applying to OME programmes. Accepted students move on to the Scholars Portal.",
       "users": "Applicants.",
       "signin": "Your email address.",
-      "status": "live"
+      "status": "live",
+      "links": [
+        {
+          "label": "OME Apply",
+          "url": "https://apply.ourmoon.org"
+        },
+        {
+          "label": "Appwrite console",
+          "url": "https://appwrite.ourmoon.org/console"
+        }
+      ]
     },
     {
-      "id": "staff", "group": "people", "name": "Staff and volunteers", "address": null,
+      "id": "staff",
+      "group": "people",
+      "name": "Staff and volunteers",
+      "address": "vav.ourmoon.org",
       "purpose": "Our Moon's own records: people, volunteering, timesheets, compliance and accounts.",
       "users": "Our Moon staff and volunteers.",
       "signin": "Our Moon Google account.",
-      "status": "live"
+      "status": "live",
+      "links": [
+        {
+          "label": "VAV",
+          "url": "https://vav.ourmoon.org"
+        },
+        {
+          "label": "Desk",
+          "url": "https://vav.ourmoon.org/app"
+        },
+        {
+          "label": "VAV guide",
+          "url": "https://vav.ourmoon.org/vav-guide"
+        }
+      ]
     },
     {
-      "id": "farm", "group": "people", "name": "Farm records", "address": null, "sub": true,
+      "id": "farm",
+      "group": "people",
+      "name": "Farm records",
+      "address": "vav.ourmoon.org/app/our-lands",
+      "sub": true,
       "purpose": "The farm's land, crops, nursery, livestock and harvests, part of the staff records.",
       "users": "Farm staff.",
       "signin": "As for staff.",
-      "status": "live"
+      "status": "live",
+      "links": [
+        {
+          "label": "Our Lands",
+          "url": "https://vav.ourmoon.org/app/our-lands"
+        }
+      ]
     },
     {
-      "id": "wallet", "group": "wallet", "name": "Our Moon Wallet", "address": null,
+      "id": "otp",
+      "group": "people",
+      "name": "Sign-in codes (OTP Inbox)",
+      "address": "otp.ourmoon.org",
+      "purpose": "A shared inbox for one-time sign-in codes sent by SMS to Our Moon's number.",
+      "users": "The OTP team.",
+      "signin": "Our Moon Google account.",
+      "status": "live",
+      "links": [
+        {
+          "label": "OTP Inbox",
+          "url": "https://otp.ourmoon.org"
+        },
+        {
+          "label": "Appwrite console",
+          "url": "https://appwrite.ourmoon.org/console"
+        }
+      ]
+    },
+    {
+      "id": "wallet",
+      "group": "wallet",
+      "name": "Our Moon Wallet",
+      "address": "core.ourmoon.org",
       "purpose": "One record per person and one wallet to spend at any Our Moon app or business, topped up with mobile money.",
-      "parts": ["One record per person", "Student, staff and personal pockets", "Mobile money", "Pay with wallet on our websites"],
+      "parts": [
+        "One record per person",
+        "Student, staff and personal pockets",
+        "Mobile money",
+        "Pay with wallet on our websites"
+      ],
       "users": "Students, staff and everyone else with a wallet.",
       "signin": "Our Moon Google account, or an identity check for people without one.",
       "status": "live",
-      "status_note": "Paying with the wallet is live. Mobile money is coming soon."
+      "status_note": "Paying with the wallet is live. Mobile money is coming soon.",
+      "links": [
+        {
+          "label": "Core",
+          "url": "https://core.ourmoon.org"
+        },
+        {
+          "label": "Desk",
+          "url": "https://core.ourmoon.org/app"
+        },
+        {
+          "label": "How Core works",
+          "url": "https://core.ourmoon.org/core-guide"
+        },
+        {
+          "label": "Core Settings",
+          "url": "https://core.ourmoon.org/app/core-settings"
+        },
+        {
+          "label": "Merchant Accounts",
+          "url": "https://core.ourmoon.org/app/merchant-account"
+        },
+        {
+          "label": "Mobile Money Payments",
+          "url": "https://core.ourmoon.org/app/mobile-money-payment"
+        }
+      ]
     },
     {
-      "id": "mobile-money", "group": "partners", "name": "Mobile money", "address": null,
+      "id": "mobile-money",
+      "group": "partners",
+      "name": "Mobile money",
+      "address": null,
       "purpose": "Airtel, MTN and Zamtel mobile money through a licensed payment provider. You approve each payment on your phone.",
       "users": "The Our Moon Wallet.",
       "signin": "—",
       "status": "waiting",
-      "status_note": "In testing."
+      "status_note": "In testing.",
+      "links": [
+        {
+          "label": "pawaPay",
+          "url": "https://www.pawapay.io"
+        },
+        {
+          "label": "Mobile Money Payments in Core",
+          "url": "https://core.ourmoon.org/app/mobile-money-payment"
+        }
+      ]
     },
     {
-      "id": "google", "group": "partners", "name": "Google sign-in", "address": null,
+      "id": "google",
+      "group": "partners",
+      "name": "Google sign-in",
+      "address": null,
       "purpose": "Our Moon accounts, and the optional \"Continue with Google\" on Nyika and for shop staff.",
       "users": "Every app with Google sign-in.",
       "signin": "—",
-      "status": "live"
+      "status": "live",
+      "links": [
+        {
+          "label": "Google Cloud: OAuth clients",
+          "url": "https://console.cloud.google.com/apis/credentials"
+        },
+        {
+          "label": "Google Workspace admin",
+          "url": "https://admin.google.com"
+        }
+      ]
     },
     {
-      "id": "wnd", "group": "services", "name": "Will & The Dreadz shop", "address": "wnd.ourmoon.org",
+      "id": "telnyx",
+      "group": "partners",
+      "name": "Telnyx (SMS)",
+      "address": null,
+      "purpose": "Receives SMS codes on Our Moon's number and passes them to the OTP Inbox.",
+      "users": "The OTP Inbox.",
+      "signin": "—",
+      "status": "live",
+      "links": [
+        {
+          "label": "Telnyx portal",
+          "url": "https://portal.telnyx.com"
+        }
+      ]
+    },
+    {
+      "id": "wnd",
+      "group": "services",
+      "name": "Will & The Dreadz shop",
+      "address": "wnd.ourmoon.org",
       "purpose": "The online shop and the shop counter of Will & The Dreadz, a separate business.",
       "users": "Customers, with no account needed.",
       "signin": "Customers: none.",
       "status": "live",
-      "status_note": "Cash and the Our Moon wallet are live. Mobile money is coming soon."
+      "status_note": "Cash and the Our Moon wallet are live. Mobile money is coming soon.",
+      "links": [
+        {
+          "label": "Shop",
+          "url": "https://wnd.ourmoon.org"
+        },
+        {
+          "label": "Till",
+          "url": "https://wnd.ourmoon.org/#/till"
+        },
+        {
+          "label": "Admin",
+          "url": "https://wnd.ourmoon.org/#/admin"
+        },
+        {
+          "label": "Admin → Payments",
+          "url": "https://wnd.ourmoon.org/#/admin/payments"
+        },
+        {
+          "label": "Appwrite console",
+          "url": "https://appwrite.ourmoon.org/console"
+        }
+      ]
     },
     {
-      "id": "food", "group": "services", "name": "Our Moon food", "address": "kiosk.ourmoon.org",
+      "id": "food",
+      "group": "services",
+      "name": "Our Moon food",
+      "address": "kiosk.ourmoon.org",
       "purpose": "Menus and ordering for the Cafeteria and the Restaurant.",
       "users": "Customers, with no account needed.",
       "signin": "Customers: none.",
       "status": "live",
-      "status_note": "Cash and the Our Moon wallet are live. Mobile money is coming soon."
+      "status_note": "Cash and the Our Moon wallet are live. Mobile money is coming soon.",
+      "links": [
+        {
+          "label": "Menus",
+          "url": "https://kiosk.ourmoon.org"
+        },
+        {
+          "label": "Till",
+          "url": "https://kiosk.ourmoon.org/#/till"
+        },
+        {
+          "label": "Admin",
+          "url": "https://kiosk.ourmoon.org/#/admin"
+        },
+        {
+          "label": "Admin → Payments",
+          "url": "https://kiosk.ourmoon.org/#/admin/payments"
+        },
+        {
+          "label": "Appwrite console",
+          "url": "https://appwrite.ourmoon.org/console"
+        }
+      ]
     },
     {
-      "id": "nyika", "group": "services", "name": "Nyika Exchange", "address": "nyika.ourmoon.org",
+      "id": "nyika",
+      "group": "services",
+      "name": "Nyika Exchange",
+      "address": "nyika.ourmoon.org",
       "purpose": "Zambian land and property: a register, verified listings and offers, conveyancing and rentals. Nyika never holds sale money or rent.",
       "users": "Buyers, sellers, landlords and tenants.",
       "signin": "Email and password, or Google.",
-      "status": "live"
+      "status": "live",
+      "links": [
+        {
+          "label": "Nyika Exchange",
+          "url": "https://nyika.ourmoon.org"
+        },
+        {
+          "label": "Appwrite console",
+          "url": "https://appwrite.ourmoon.org/console"
+        }
+      ]
     },
     {
-      "id": "reports", "group": "services", "name": "Reports", "address": "read.ourmoon.org.uk",
+      "id": "reports",
+      "group": "services",
+      "name": "Reports",
+      "address": "read.ourmoon.org.uk",
       "purpose": "Our Moon's reports and cards, to read online like a book.",
       "users": "Anyone with a link.",
       "signin": "None.",
-      "status": "live"
+      "status": "live",
+      "links": [
+        {
+          "label": "Reports",
+          "url": "https://read.ourmoon.org.uk"
+        },
+        {
+          "label": "Appwrite console",
+          "url": "https://appwrite.ourmoon.org/console"
+        }
+      ]
     }
   ],
   "links": [
-    { "from": "portal", "to": "wallet", "label": "student records", "kind": "people" },
-    { "from": "staff", "to": "wallet", "label": "staff records", "kind": "people" },
-    { "from": "wallet", "to": "staff", "label": "payments recorded in the accounts", "kind": "money" },
-    { "from": "apply", "to": "portal", "label": "accepted students", "kind": "people" },
-    { "from": "apply", "to": "learn", "label": "courses for applicants", "kind": "people" },
-    { "from": "farm", "to": "staff", "label": "part of the staff records", "kind": "people" },
-    { "from": "wnd", "to": "wallet", "label": "pay with the Our Moon wallet", "kind": "money" },
-    { "from": "food", "to": "wallet", "label": "pay with the Our Moon wallet", "kind": "money" },
-    { "from": "wallet", "to": "mobile-money", "label": "top-ups and payments", "kind": "money" }
+    {
+      "from": "portal",
+      "to": "wallet",
+      "label": "student records",
+      "kind": "people"
+    },
+    {
+      "from": "staff",
+      "to": "wallet",
+      "label": "staff records",
+      "kind": "people"
+    },
+    {
+      "from": "wallet",
+      "to": "staff",
+      "label": "payments recorded in the accounts",
+      "kind": "money"
+    },
+    {
+      "from": "apply",
+      "to": "portal",
+      "label": "accepted students",
+      "kind": "people"
+    },
+    {
+      "from": "apply",
+      "to": "learn",
+      "label": "courses for applicants",
+      "kind": "people"
+    },
+    {
+      "from": "farm",
+      "to": "staff",
+      "label": "part of the staff records",
+      "kind": "people"
+    },
+    {
+      "from": "wnd",
+      "to": "wallet",
+      "label": "pay with the Our Moon wallet",
+      "kind": "money"
+    },
+    {
+      "from": "food",
+      "to": "wallet",
+      "label": "pay with the Our Moon wallet",
+      "kind": "money"
+    },
+    {
+      "from": "wallet",
+      "to": "mobile-money",
+      "label": "top-ups and payments",
+      "kind": "money"
+    },
+    {
+      "from": "telnyx",
+      "to": "otp",
+      "label": "SMS sign-in codes",
+      "kind": "events"
+    }
   ]
 }
